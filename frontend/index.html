@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cricket Analytics Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+
+        <div class="brand">
+            <h1>CRICKET<span>IQ</span></h1>
+            <p>HIGHLIGHTS & MATCH ANALYTICS</p>
+        </div>
+
+        <div class="server-status">
+            <span class="status-dot"></span>
+            Backend Connected
+        </div>
+
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+
+            <div>
+                <p class="eyebrow">CRICKET ANALYTICS PLATFORM</p>
+                <h2>Match Center</h2>
+
+                <p class="subtitle">
+                    Explore match results, player performances and key moments.
+                </p>
+            </div>
+
+        </section>
+
+        <section class="summary-grid">
+
+            <div class="summary-card">
+                <p>Total Matches</p>
+                <h2 id="totalMatches">--</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>Total Players</p>
+                <h2 id="totalPlayers">--</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>Total Highlights</p>
+                <h2 id="totalHighlights">--</h2>
+            </div>
+
+        </section>
+
+        <!-- MATCH CENTER -->
+
+        <section class="panel">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">MATCH CENTER</p>
+                    <h2>Recent Matches</h2>
+                </div>
+            </div>
+
+            <div id="matchesContainer" class="match-grid">
+                Loading matches...
+            </div>
+
+        </section>
+
+        <!-- PLAYER PERFORMANCE -->
+
+        <section class="panel">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PLAYER PERFORMANCE</p>
+                    <h2>Player Statistics</h2>
+                    <p class="section-description">
+                        Search and compare player performances.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Player controls -->
+
+            <div class="player-controls">
+
+                <div class="search-group">
+
+                    <label for="playerSearch">
+                        Search Player
+                    </label>
+
+                    <input
+                        type="search"
+                        id="playerSearch"
+                        placeholder="Enter player name..."
+                        autocomplete="off"
+                    >
+
+                </div>
+
+                <div class="sort-group">
+
+                    <label for="playerSort">
+                        Sort Players
+                    </label>
+
+                    <select id="playerSort">
+
+                        <option value="default">
+                            Default Order
+                        </option>
+
+                        <option value="name-asc">
+                            Name: A to Z
+                        </option>
+
+                        <option value="name-desc">
+                            Name: Z to A
+                        </option>
+
+                        <option value="runs-desc">
+                            Runs: Highest to Lowest
+                        </option>
+
+                        <option value="runs-asc">
+                            Runs: Lowest to Highest
+                        </option>
+
+                        <option value="wickets-desc">
+                            Wickets: Highest to Lowest
+                        </option>
+
+                        <option value="wickets-asc">
+                            Wickets: Lowest to Highest
+                        </option>
+
+                        <option value="strike_rate-desc">
+                            Strike Rate: Highest to Lowest
+                        </option>
+
+                        <option value="strike_rate-asc">
+                            Strike Rate: Lowest to Highest
+                        </option>
+
+                        <option value="economy-asc">
+                            Economy: Best to Worst
+                        </option>
+
+                        <option value="economy-desc">
+                            Economy: Worst to Best
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="resetPlayerControls"
+                    class="reset-button"
+                >
+                    Reset
+                </button>
+
+            </div>
+
+            <div class="player-results-info">
+                Showing <strong id="playerResultsCount">0</strong> players
+            </div>
+
+            <!-- Player statistics table -->
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Player</th>
+                            <th>Role</th>
+                            <th>Runs</th>
+                            <th>Wickets</th>
+                            <th>Strike Rate</th>
+                            <th>Economy</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="playersTable">
+
+                        <tr>
+                            <td colspan="6">
+                                Loading players...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- MATCH HIGHLIGHTS -->
+
+        <section class="panel">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">KEY MOMENTS</p>
+                    <h2>Match Highlights</h2>
+                </div>
+            </div>
+
+            <div id="highlightsContainer" class="highlights-list">
+                Loading highlights...
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>
+            CRICKET IQ | Cricket Highlights & Match Analytics System
+        </p>
+
+        <p>
+            Powered by C Backend and CivetWeb
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

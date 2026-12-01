@@ -1,0 +1,2 @@
+match_id,team1_id,team1_name,team2_id,team2_name,venue,total_overs,status,winner_id
+1001,101,India,102,Australia,Chennai,20,2,101

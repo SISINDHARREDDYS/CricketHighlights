@@ -1,0 +1,23 @@
+review_id,match_id,innings_number,delivery_index,reviewing_team,umpire,batter,decision,review_type,umpires_call
+1,1528707,1,42,England,SB Haig,L Shaw,struck down,wicket,1
+2,1528707,1,80,England,DM Koch,JD Davies,struck down,wicket,0
+3,1528707,2,66,Australia,DM Koch,HC Brook,struck down,wicket,0
+4,1528706,1,51,Australia,DM Koch,T Banton,struck down,wicket,0
+5,1528706,1,68,England,SJ Nogajski,WG Jacks,struck down,wicket,1
+6,1478910,1,81,India,PJ Gillespie,Shubman Gill,upheld,wicket,0
+7,1478910,1,104,Australia,RJ Tucker,JM Sharma,upheld,wicket,0
+8,1478910,2,29,India,PJ Gillespie,MW Short,upheld,wicket,0
+9,1478910,2,42,India,PJ Gillespie,JP Inglis,struck down,wicket,0
+10,1478910,2,101,Australia,PJ Gillespie,MP Stoinis,struck down,wicket,0
+11,1478909,2,36,India,SJ Nogajski,Shubman Gill,struck down,wicket,0
+12,1478899,2,70,South Africa,SAJ Craig,GJ Maxwell,struck down,wicket,0
+13,1496578,1,105,India,RJ Warren,HC Brook,struck down,wicket,0
+14,1496578,2,118,India,RJ Warren,AR Patel,upheld,wicket,0
+15,1496577,1,80,England,RJ Warren,SS Iyer,struck down,wicket,0
+16,1496577,2,36,India,M Burns,PD Salt,struck down,wicket,0
+17,1448358,1,99,South Africa,M Burns,HC Brook,struck down,wicket,0
+18,1448357,2,16,South Africa,GD Lloyd,T Banton,struck down,wicket,1
+19,1512761,2,7,India,CB Gaffaney,Tilak Varma,struck down,wicket,0
+20,1479580,1,35,India,VK Sharma,Abhishek Sharma,struck down,wicket,0
+21,1479580,2,83,South Africa,VK Sharma,AK Markram,struck down,wicket,1
+22,1479580,2,106,India,VK Sharma,M Jansen,upheld,wicket,0

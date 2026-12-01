@@ -1,0 +1,34 @@
+# Original downloaded datasets
+data/source/
+
+# Local backups
+backup/
+
+# Compiled object files
+*.o
+
+# Compiled application binaries
+/cricket
+/cricket_server
+
+# Compiled test executables
+/test_analytics
+/test_database
+/test_highlights
+/test_all_analytics
+
+# Python generated files
+__pycache__/
+*.pyc
+
+# Local environment and secrets
+.env
+.env.*
+
+# Logs
+*.log
+
+
+# CivetWeb bundled test certificates and private keys
+third_party/civetweb/resources/cert/
+third_party/civetweb/resources/ssl_cert.pem

@@ -1,0 +1,13 @@
+match_id,date,team1_id,team2_id,team1_name,team2_name,venue,city,overs,balls_per_over,toss_winner_id,toss_decision,winner_id,result_type,player_of_match_id,event_name,season
+1528707,2026-11-24,1,2,Australia,England,"People First Stadium, Carrara",Carrara,20,6,1,bat,2,WIN,72918338,England tour of Australia,2026/27
+1528706,2026-11-21,2,1,England,Australia,Melbourne Cricket Ground,Melbourne,20,6,1,field,1,WIN,1f84183a,England tour of Australia,2026/27
+1478910,2025-11-06,3,1,India,Australia,"People First Stadium, Carrara",Carrara,20,6,1,field,3,WIN,2e171977,India tour of Australia,2025/26
+1478909,2025-11-02,1,3,Australia,India,"Bellerive Oval, Hobart",Hobart,20,6,3,field,3,WIN,244048f6,India tour of Australia,2025/26
+1478900,2025-08-16,4,1,South Africa,Australia,"Cazalys Stadium, Cairns",Cairns,20,6,1,field,1,WIN,b681e71e,South Africa tour of Australia,2025
+1478899,2025-08-12,4,1,South Africa,Australia,"Marrara Cricket Ground, Darwin",Darwin,20,6,1,field,4,WIN,844e79d1,South Africa tour of Australia,2025
+1496578,2026-07-11,2,3,England,India,"The Rose Bowl, Southampton",Southampton,20,6,3,field,2,WIN,99b75528,India tour of England,2026
+1496577,2026-07-09,3,2,India,England,"County Ground, Bristol",Bristol,20,6,3,bat,2,WIN,4ae1755b,India tour of England,2026
+1448358,2025-09-12,2,4,England,South Africa,Old Trafford,Manchester,20,6,4,field,2,WIN,3d284ca3,South Africa tour of England,2025
+1448357,2025-09-10,4,2,South Africa,England,"Sophia Gardens, Cardiff",Cardiff,20,6,2,field,4,WIN,f0af99a7,South Africa tour of England,2025
+1512761,2026-02-22,4,3,South Africa,India,"Narendra Modi Stadium, Ahmedabad",Ahmedabad,20,6,4,bat,4,WIN,d67d5f00,ICC Men's T20 World Cup,2025/26
+1479580,2025-12-19,3,4,India,South Africa,"Narendra Modi Stadium, Ahmedabad",Ahmedabad,20,6,4,field,3,WIN,dbe50b21,South Africa tour of India,2025/26

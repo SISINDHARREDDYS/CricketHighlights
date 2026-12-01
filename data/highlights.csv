@@ -1,0 +1,4 @@
+highlight_id,event_id,player_id,innings_number,type,description
+1,1,1,1,0,Player 1 scored a four!
+2,3,1,1,0,Player 1 scored a six!
+3,9,12,2,0,Player 12 scored a four!

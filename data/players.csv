@@ -1,0 +1,23 @@
+player_id,name,role,runs,balls_faced,fours,sixes,wickets,runs_conceded,balls_bowled
+1,India Player 1,0,14,6,1,1,0,0,0
+2,India Player 2,0,0,0,0,0,0,0,0
+3,India Player 3,0,0,0,0,0,0,0,0
+4,India Player 4,0,0,0,0,0,0,0,0
+5,India Player 5,3,0,0,0,0,0,0,0
+6,India Player 6,2,0,0,0,0,0,0,0
+7,India Player 7,2,0,0,0,0,0,0,0
+8,India Player 8,1,0,0,0,0,0,8,6
+9,India Player 9,1,0,0,0,0,0,0,0
+10,India Player 10,1,0,0,0,0,0,0,0
+11,India Player 11,1,0,0,0,0,0,0,0
+12,Australia Player 1,0,8,6,1,0,0,0,0
+13,Australia Player 2,0,0,0,0,0,0,0,0
+14,Australia Player 3,0,0,0,0,0,0,0,0
+15,Australia Player 4,0,0,0,0,0,0,0,0
+16,Australia Player 5,3,0,0,0,0,0,0,0
+17,Australia Player 6,2,0,0,0,0,0,0,0
+18,Australia Player 7,2,0,0,0,0,0,0,0
+19,Australia Player 8,1,0,0,0,0,0,14,6
+20,Australia Player 9,1,0,0,0,0,0,0,0
+21,Australia Player 10,1,0,0,0,0,0,0,0
+22,Australia Player 11,1,0,0,0,0,0,0,0
