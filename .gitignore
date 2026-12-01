@@ -32,3 +32,15 @@ __pycache__/
 # CivetWeb bundled test certificates and private keys
 third_party/civetweb/resources/cert/
 third_party/civetweb/resources/ssl_cert.pem
+
+# Unused CivetWeb development files
+third_party/civetweb/*
+!third_party/civetweb/LICENSE.md
+!third_party/civetweb/CREDITS.md
+!third_party/civetweb/include/
+!third_party/civetweb/src/
+third_party/civetweb/include/*
+!third_party/civetweb/include/civetweb.h
+third_party/civetweb/src/*
+!third_party/civetweb/src/civetweb.c
+!third_party/civetweb/src/*.inl
