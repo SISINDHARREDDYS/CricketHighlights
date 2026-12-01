@@ -27,7 +27,7 @@ sudo apt install build-essential gcc git python3
 Clone the project repository:
 
 ```bash
-git clone <GITHUB_REPOSITORY_URL>
+git clone https://github.com/SISINDHARREDDYS/CricketHighlights.git
 ```
 
 Navigate into the project:
