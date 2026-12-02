@@ -5,6 +5,7 @@
 #include <errno.h>
 #include <limits.h>
 #include <unistd.h>
+#include <signal.h>
 
 #include "server.h"
 #include "civetweb.h"
@@ -15,6 +16,14 @@
 #include "player.h"
 #include "analytics.h"
 #include "highlights.h"
+
+static volatile sig_atomic_t server_running = 1;
+
+static void handleServerShutdown(int signal_number)
+{
+    (void)signal_number;
+    server_running = 0;
+}
 
 /* Maximum JSON response size: 1 MB */
 #define API_RESPONSE_CAPACITY (1024 * 1024)
@@ -1266,8 +1275,33 @@ int startServer(void)
 
     printf("[SUCCESS] Database validation passed.\n");
 
+    /*
+       Use the hosting platform's PORT environment variable
+       when available. Keep 8080 as the local default.
+    */
+    const char *port_env = getenv("PORT");
+    char port_string[6] = "8080";
+
+    if (port_env != NULL && port_env[0] != 0) {
+        char *endptr = NULL;
+
+        errno = 0;
+        long port = strtol(port_env, &endptr, 10);
+
+        if (errno != 0 ||
+            endptr == port_env ||
+            *endptr != 0 ||
+            port < 1 ||
+            port > 65535) {
+            fprintf(stderr, "[ERROR] Invalid PORT environment variable.\n");
+            return -1;
+        }
+
+        snprintf(port_string, sizeof(port_string), "%ld", port);
+    }
+
     const char *options[] = {
-        "listening_ports", "8080",
+        "listening_ports", port_string,
         "document_root", "./frontend",
         NULL
     };
@@ -1328,22 +1362,30 @@ int startServer(void)
 
     printf("\nAvailable API endpoints:\n");
 
-    printf("Health:     http://localhost:8080/api/health\n");
-    printf("Matches:    http://localhost:8080/api/matches\n");
-    printf("Players:    http://localhost:8080/api/players\n");
-    printf("Player Stats: http://localhost:8080/api/player-stats\n");
+    printf("Health:     http://localhost:%s/api/health\n", port_string);
+    printf("Matches:    http://localhost:%s/api/matches\n", port_string);
+    printf("Players:    http://localhost:%s/api/players\n", port_string);
+    printf("Player Stats: http://localhost:%s/api/player-stats\n", port_string);
 
     printf(
-        "Highlights: http://localhost:8080/api/highlights?match_id=1478910\n"
+        "Highlights: http://localhost:%s/api/highlights?match_id=1478910\n",
+        port_string
     );
 
     printf("\nPress Ctrl+C to stop the server.\n");
 
-    while (1) {
+    signal(SIGINT, handleServerShutdown);
+    signal(SIGTERM, handleServerShutdown);
+
+    while (server_running) {
         sleep(1);
     }
 
+    printf("\nShutting down Cricket Highlights Server...\n");
+
     mg_stop(server);
+
+    printf("[SUCCESS] Server stopped cleanly.\n");
 
     return 0;
 }

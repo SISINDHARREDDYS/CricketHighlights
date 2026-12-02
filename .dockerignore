@@ -1,0 +1,8 @@
+.git
+.gitignore
+backup/
+data/source/
+*.o
+*.log
+cricket_server
+cricket_server_deploy_test

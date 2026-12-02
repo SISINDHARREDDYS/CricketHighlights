@@ -44,3 +44,6 @@ third_party/civetweb/include/*
 third_party/civetweb/src/*
 !third_party/civetweb/src/civetweb.c
 !third_party/civetweb/src/*.inl
+
+# Deployment test executable
+/cricket_server_deploy_test
