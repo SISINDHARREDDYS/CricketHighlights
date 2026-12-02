@@ -2,11 +2,9 @@
 
 ## 1. Introduction
 
-This document describes the planned deployment of the Cricket Highlights & Match Analytics Management System to a public hosting platform.
+This document describes the deployment of the Cricket Highlights & Match Analytics Management System to Render using Docker.
 
-The initial deployment target is Render using Docker.
-
-The objective is to make the dashboard accessible through a public HTTPS URL for demonstration and evaluation.
+The application is publicly accessible through HTTPS for demonstration and evaluation.
 
 ## 2. Current Deployment Status
 
@@ -14,87 +12,118 @@ The objective is to make the dashboard accessible through a public HTTPS URL for
 |---|---|
 | C backend | Implemented |
 | HTML/CSS/JavaScript frontend | Implemented |
-| Historical CSV database | Implemented |
-| HTTP API | Implemented |
+| Historical CSV database | Included |
+| HTTP REST-style API | Implemented |
 | Local dashboard | Tested |
-| Docker configuration | Pending |
-| GitHub repository setup | Pending |
-| Public hosting | Pending |
-| Public HTTPS URL | Pending |
+| Docker configuration | Completed |
+| GitHub repository | Configured |
+| Render hosting | Successfully deployed |
+| Public HTTPS URL | Live |
+| Health check | Configured |
 
-## 3. Planned Deployment Architecture
+## 3. Deployment Architecture
 
-The planned deployment flow is:
+The deployment follows this process:
 
-1. The source code is stored in a GitHub repository.
+1. Source code is maintained in a GitHub repository.
 2. Render retrieves the project from GitHub.
 3. Docker builds the C backend and packages the frontend and historical CSV files.
-4. Render starts the application.
-5. The C backend serves the dashboard and API.
-6. Users access the application through the public HTTPS URL.
+4. Render starts the application using the Docker image.
+5. The C backend serves frontend files and API responses through CivetWeb.
+6. Users access the dashboard through the public HTTPS URL.
 
-## 4. Deployment Requirements
+## 4. Hosting Configuration
 
-Before deployment, the project must support:
+| Configuration | Value |
+|---|---|
+| Hosting platform | Render |
+| Service name | CricketHighlights |
+| Deployment method | Docker |
+| Repository branch | main |
+| Deployment region | Singapore |
+| Docker build context | Project root |
+| Dockerfile | Dockerfile |
+| Application port | Render-provided PORT |
+| Health check path | /api/health |
+| Instance plan | Free |
+| Public URL | https://crickethighlights.onrender.com |
 
-- Reading the hosting platform's assigned port.
-- Listening on the appropriate network interface.
-- Loading CSV files included in the deployment image.
-- Starting reliably in the hosting environment.
-- Handling application shutdown appropriately.
-- Serving frontend files and API responses through the same application.
+Render terminates HTTPS at its hosting proxy and forwards requests to the application.
+
+The backend supports the PORT environment variable supplied by Render.
 
 ## 5. Data Storage
 
-The application currently uses CSV files.
+The application uses CSV files for historical cricket data.
 
-The historical dataset is read by the backend during startup.
+The imported dataset is packaged inside the Docker image under:
 
-For the initial read-only demonstration, the CSV files can be packaged inside the Docker image.
+`data/historical_import/`
 
-The application must not depend on temporary runtime storage for its historical dataset.
+The backend loads the historical data during startup.
+
+The initial deployment is intended for read-only access to historical cricket information.
 
 ## 6. Security Considerations
 
-Before making the application publicly accessible:
+The current deployment is a public demonstration.
 
-- Confirm that no passwords, secrets, or private information are included in the repository.
-- Keep the public dashboard read-only.
-- Do not expose administrative write operations without authentication.
-- Validate API query parameters.
-- Review error responses.
-- Use HTTPS through the hosting platform.
-- Review server configuration and deployment logs.
+- Anyone with the public URL can access the dashboard.
+- The public dashboard is intended for read-only use.
+- Web-based administrative write operations are not implemented.
+- Authentication and authorization are not yet implemented.
+- No passwords, secrets, or private information should be committed to the repository.
+- Administrative write operations must not be exposed without appropriate authentication and authorization.
+- HTTPS is provided through the hosting platform.
 
 ## 7. Hosting Considerations
 
-The initial hosting option is Render.
+The application uses the Render free hosting plan.
 
-The free hosting tier may have limitations such as application inactivity, startup delays, resource restrictions, and ephemeral runtime storage.
+The free instance may spin down after a period of inactivity. Consequently, the first request after inactivity may take longer while the service starts.
 
-The current historical CSV dataset should therefore be packaged with the application rather than relying on runtime files that may disappear.
-
-Hosting availability, pricing, and resource limits must be checked before deployment.
+The historical CSV dataset is packaged inside the Docker image so the application does not depend on temporary runtime storage for its source data.
 
 ## 8. Deployment Verification
 
-After deployment, verify:
+The following checks have been performed or are part of final verification:
 
-- The public dashboard loads successfully.
-- The backend health endpoint responds.
-- Historical matches are displayed.
-- Player statistics are available.
-- Search and sorting work.
-- Match highlights load correctly.
-- Invalid match IDs return appropriate errors.
-- The application remains available after a restart.
+| Verification | Status |
+|---|---|
+| Render deployment | Successful |
+| Public dashboard loads | Verified |
+| Backend connection indicator | Verified |
+| Match list displays | Verified |
+| Match selection | Verified |
+| Player statistics | Verified |
+| Player search and sorting | User-tested |
+| Highlights timeline | Awaiting final confirmation |
+| API endpoint verification | Ongoing |
+| Invalid match ID handling | Previously tested locally |
 
-## 9. Final Deployment Status
+The backend health endpoint is:
 
-Deployment is not yet complete.
+`https://crickethighlights.onrender.com/api/health`
 
-The public URL will be recorded here after successful hosting and verification.
+Other available endpoints include:
+
+- `/api/matches`
+- `/api/players`
+- `/api/player-stats`
+- `/api/highlights?match_id=1478910`
+
+## 9. Public Application URL
+
+**Cricket Highlights Dashboard**
+
+https://crickethighlights.onrender.com
+
+The application is publicly accessible and can be used for project demonstrations and evaluation.
 
 ## 10. Conclusion
 
-Public deployment will make the Cricket Highlights & Match Analytics Management System accessible to reviewers without requiring them to install or run the application locally.
+The Cricket Highlights & Match Analytics Management System has been successfully deployed using Docker on Render.
+
+The deployment makes the C-based backend, historical cricket database, REST-style APIs, and web dashboard accessible through a public HTTPS URL.
+
+The current deployment is intended for demonstration purposes. Additional security measures, including authentication and authorization for administrative operations, would be required before introducing write functionality.

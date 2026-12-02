@@ -2,6 +2,21 @@
 
 A C-based cricket analytics application that processes historical cricket match data, calculates player and team statistics, and automatically generates important match highlights through a web-based dashboard.
 
+
+
+## Live Demo
+
+**Public Dashboard:** https://crickethighlights.onrender.com
+
+The application is deployed on Render using Docker.
+
+The live deployment includes:
+- C-based backend server.
+- HTML, CSS and JavaScript frontend.
+- Historical cricket dataset.
+- REST-style JSON APIs.
+- HTTPS access.
+
 ## Project Overview
 
 The Cricket Highlights & Match Analytics Management System provides an interactive dashboard for exploring cricket match information, player performances, score-related statistics, and automatically generated highlights.
@@ -261,15 +276,43 @@ Website: https://cricsheet.org/
 
 The imported dataset is used for cricket statistics, match analysis, and highlights generation.
 
-## Current Deployment Status
+## Deployment Status
 
-The application is currently configured for local execution through the CivetWeb HTTP server.
+**Status: Successfully deployed and live.**
 
-Public hosting, deployment configuration, and production security hardening are planned as subsequent project activities.
+The application is publicly hosted on Render using Docker.
+
+| Configuration | Details |
+|---|---|
+| Hosting platform | Render |
+| Deployment method | Docker |
+| Application URL | https://crickethighlights.onrender.com |
+| Deployment region | Singapore |
+| Backend | C with CivetWeb |
+| Frontend | HTML, CSS and JavaScript |
+| Health check | `/api/health` |
+| HTTPS | Enabled |
+
+### Deployment Notes
+
+- Render automatically provides the application PORT environment variable.
+- The backend supports configurable port selection.
+- The Docker image includes the CivetWeb source dependencies.
+- Historical CSV data is included in the deployment.
+- The free hosting instance may spin down after inactivity, causing the first request to take longer.
+
+### Security and Access Limitations
+
+The current deployment is intended as a public, read-only demonstration.
+
+- Anyone with the public URL can access the dashboard.
+- Web-based administrative write operations are not implemented.
+- Authentication and authorization are not yet implemented.
+- The deployment should not be used for confidential data or unrestricted administrative operations.
 
 ## Future Enhancements
 
-- Public cloud deployment.
+- Advanced deployment monitoring and reliability improvements.
 - Administrative interface.
 - Authentication and authorization.
 - Additional cricket formats and datasets.
