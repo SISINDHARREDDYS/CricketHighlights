@@ -9,7 +9,7 @@ COPY backend ./backend
 
 # Copy CivetWeb source and header files.
 COPY third_party/civetweb/include ./third_party/civetweb/include
-COPY third_party/civetweb/src/civetweb.c ./third_party/civetweb/src/civetweb.c
+COPY third_party/civetweb/src ./third_party/civetweb/src
 
 # Copy frontend website files.
 COPY frontend ./frontend
