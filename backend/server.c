@@ -525,6 +525,7 @@ static int playersHandler(
 }
 
 /* Return aggregated statistics for all players */
+
 static int playerStatsHandler(
     struct mg_connection *connection,
     void *callback_data
@@ -539,6 +540,76 @@ static int playerStatsHandler(
         );
     }
 
+    /*
+     * A missing match_id means overall statistics.
+     * A supplied match_id means match-specific statistics.
+     */
+    int selected_match_id = 0;
+
+    const struct mg_request_info *request_info =
+        mg_get_request_info(connection);
+
+    if (request_info == NULL) {
+        return sendErrorResponse(
+            connection, 400, "Invalid request"
+        );
+    }
+
+    if (request_info->query_string != NULL) {
+
+        char match_id_text[20];
+
+        int query_result = mg_get_var(
+            request_info->query_string,
+            strlen(request_info->query_string),
+            "match_id",
+            match_id_text,
+            sizeof(match_id_text)
+        );
+
+        if (query_result >= 0) {
+
+            char *end_pointer;
+            errno = 0;
+
+            long match_id = strtol(
+                match_id_text,
+                &end_pointer,
+                10
+            );
+
+            if (errno != 0 ||
+                end_pointer == match_id_text ||
+                *end_pointer != '\0' ||
+                match_id <= 0 ||
+                match_id > INT_MAX) {
+
+                return sendErrorResponse(
+                    connection, 400, "Invalid match_id"
+                );
+            }
+
+            selected_match_id = (int)match_id;
+
+            if (findMatchById(
+                    database->matches,
+                    database->match_count,
+                    selected_match_id
+                ) < 0) {
+
+                return sendErrorResponse(
+                    connection, 404, "Match not found"
+                );
+            }
+
+        } else if (query_result == -2) {
+
+            return sendErrorResponse(
+                connection, 400, "match_id is too long"
+            );
+        }
+    }
+
     struct JSONBuffer buffer;
 
     if (initializeJSONBuffer(&buffer) != 0) {
@@ -547,9 +618,21 @@ static int playerStatsHandler(
         );
     }
 
-    int result = appendJSONText(
-        &buffer, "{\"players\":["
-    );
+    int result;
+
+    if (selected_match_id > 0) {
+        result = appendJSONFormat(
+            &buffer,
+            "{\"match_id\":%d,\"players\":[",
+            selected_match_id
+        );
+    } else {
+        result = appendJSONText(
+            &buffer, "{\"match_id\":null,\"players\":["
+        );
+    }
+
+    int players_written = 0;
 
     for (int i = 0;
          result == 0 && i < database->player_count;
@@ -558,20 +641,63 @@ static int playerStatsHandler(
         const struct Player *player =
             &database->players[i];
 
+        /*
+         * In match-specific mode, include only players
+         * listed in match_players.csv for this match.
+         */
+        if (selected_match_id > 0) {
+
+            int participated = 0;
+
+            for (int j = 0;
+                 j < database->match_player_count;
+                 j++) {
+
+                const struct MatchPlayer *membership =
+                    &database->match_players[j];
+
+                if (membership->match_id == selected_match_id &&
+                    strcmp(
+                        membership->player_id,
+                        player->player_id
+                    ) == 0) {
+
+                    participated = 1;
+                    break;
+                }
+            }
+
+            if (!participated) {
+                continue;
+            }
+        }
+
         long long total_runs = 0;
         long long total_balls_faced = 0;
+        long long total_fours = 0;
+        long long total_sixes = 0;
         long long total_wickets = 0;
         long long total_runs_conceded = 0;
+        long long total_balls_bowled = 0;
 
         double total_overs_bowled = 0.0;
 
-        /* Calculate statistics across all innings */
+        /*
+         * Calculate statistics across all innings in overall
+         * mode, or only the selected match's innings.
+         */
         for (int j = 0;
              j < database->innings_count;
              j++) {
 
             const struct Innings *innings =
                 &database->innings[j];
+
+            if (selected_match_id > 0 &&
+                innings->match_id != selected_match_id) {
+
+                continue;
+            }
 
             int match_index = findMatchById(
                 database->matches,
@@ -622,9 +748,12 @@ static int playerStatsHandler(
 
             total_runs += batting.runs;
             total_balls_faced += batting.balls_faced;
+            total_fours += batting.fours;
+            total_sixes += batting.sixes;
 
             total_wickets += bowling.wickets;
             total_runs_conceded += bowling.runs_conceded;
+            total_balls_bowled += bowling.balls_bowled;
 
             total_overs_bowled +=
                 (double)bowling.balls_bowled /
@@ -633,6 +762,58 @@ static int playerStatsHandler(
 
         if (result != 0) {
             break;
+        }
+
+        struct FieldingStats fielding;
+        initializeFieldingStats(&fielding);
+
+        if (selected_match_id > 0) {
+            if (calculateFieldingStats(
+                    database,
+                    selected_match_id,
+                    player->player_id,
+                    &fielding
+                ) != 0) {
+                result = -1;
+                break;
+            }
+        }
+
+        int player_team_id = 0;
+        const char *player_team_name = NULL;
+
+        if (selected_match_id > 0) {
+            for (int j = 0;
+                 j < database->match_player_count;
+                 j++) {
+
+                const struct MatchPlayer *membership =
+                    &database->match_players[j];
+
+                if (membership->match_id == selected_match_id &&
+                    strcmp(
+                        membership->player_id,
+                        player->player_id
+                    ) == 0) {
+
+                    player_team_id = membership->team_id;
+                    break;
+                }
+            }
+
+            int team_index = findTeamById(
+                database->teams,
+                database->team_count,
+                player_team_id
+            );
+
+            if (team_index < 0) {
+                result = -1;
+                break;
+            }
+
+            player_team_name =
+                database->teams[team_index].team_name;
         }
 
         double strike_rate = 0.0;
@@ -650,7 +831,7 @@ static int playerStatsHandler(
                 total_overs_bowled;
         }
 
-        if (i > 0) {
+        if (players_written > 0) {
             result = appendJSONText(&buffer, ",");
         }
 
@@ -690,6 +871,21 @@ static int playerStatsHandler(
             result = appendJSONString(
                 &buffer, player->role
             );
+        }
+
+        if (result == 0 && selected_match_id > 0) {
+            result = appendJSONFormat(
+                &buffer,
+                ",\"team_id\":%d,\"team_name\":",
+                player_team_id
+            );
+
+            if (result == 0) {
+                result = appendJSONString(
+                    &buffer,
+                    player_team_name
+                );
+            }
         }
 
         if (result == 0) {
@@ -752,8 +948,39 @@ static int playerStatsHandler(
             }
         }
 
+        /*
+         * Additional performance details are returned only
+         * in selected-match mode. Overall statistics retain
+         * their existing response structure.
+         */
+        if (result == 0 && selected_match_id > 0) {
+            result = appendJSONFormat(
+                &buffer,
+                ",\"balls_faced\":%lld,"
+                "\"fours\":%lld,"
+                "\"sixes\":%lld,"
+                "\"balls_bowled\":%lld,"
+                "\"runs_conceded\":%lld,"
+                "\"catches\":%d,"
+                "\"run_outs\":%d,"
+                "\"stumpings\":%d",
+                total_balls_faced,
+                total_fours,
+                total_sixes,
+                total_balls_bowled,
+                total_runs_conceded,
+                fielding.catches,
+                fielding.run_outs,
+                fielding.stumpings
+            );
+        }
+
         if (result == 0) {
             result = appendJSONText(&buffer, "}");
+        }
+
+        if (result == 0) {
+            players_written++;
         }
     }
 
@@ -900,6 +1127,17 @@ static int highlightsHandler(
 
         const struct Highlight *highlight = &highlights[i];
 
+        const struct BallEvent *event = NULL;
+
+        /* Find the original delivery associated with this highlight. */
+        for (int j = 0; j < database->event_count; j++) {
+            if (database->events[j].match_id == highlight->match_id &&
+                database->events[j].event_id == highlight->event_id) {
+                event = &database->events[j];
+                break;
+            }
+        }
+
         if (i > 0)
             result = appendJSONText(&buffer, ",");
 
@@ -911,11 +1149,35 @@ static int highlightsHandler(
             "{\"highlight_id\":%d,"
             "\"event_id\":%d,"
             "\"innings_number\":%d,"
-            "\"player_id\":",
+            "\"over_number\":",
             highlight->highlight_id,
             highlight->event_id,
             highlight->innings_number
         );
+
+        if (result == 0) {
+            if (event != NULL)
+                result = appendJSONFormat(
+                    &buffer, "%d", event->over_number
+                );
+            else
+                result = appendJSONText(&buffer, "null");
+        }
+
+        if (result == 0)
+            result = appendJSONText(&buffer, ",\"actual_delivery\":");
+
+        if (result == 0) {
+            if (event != NULL)
+                result = appendJSONString(
+                    &buffer, event->actual_delivery
+                );
+            else
+                result = appendJSONText(&buffer, "null");
+        }
+
+        if (result == 0)
+            result = appendJSONText(&buffer, ",\"player_id\":");
 
         if (result == 0)
             result = appendJSONString(

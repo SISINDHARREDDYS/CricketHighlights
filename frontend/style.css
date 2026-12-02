@@ -555,3 +555,497 @@ select:focus-visible {
     }
 
 }
+
+
+/* MATCH-SPECIFIC PLAYER TEAM PANELS */
+
+.match-player-teams {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.team-performance-panel {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-light);
+}
+
+.team-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--border);
+}
+
+.team-panel-heading h3 {
+    color: var(--primary);
+    font-size: 18px;
+}
+
+.team-player-count {
+    color: var(--muted);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.team-player-grid {
+    display: grid;
+    gap: 13px;
+}
+
+.player-performance-card {
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+}
+
+.player-card-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.player-card-heading h4 {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.player-role {
+    flex-shrink: 0;
+    padding: 4px 7px;
+    border-radius: 20px;
+    background: var(--surface-light);
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.player-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.player-badge {
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.top-batter {
+    color: var(--primary);
+    background: rgba(56, 217, 150, 0.12);
+}
+
+.top-bowler {
+    color: #f0bd69;
+    background: rgba(240, 189, 105, 0.12);
+}
+
+.player-stat-group {
+    margin-top: 14px;
+}
+
+.player-stat-group h5 {
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.player-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.player-stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: 8px;
+    border-radius: 6px;
+    background: var(--surface-light);
+}
+
+.player-stat-item span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.player-stat-item strong {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+    .match-player-teams {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .team-performance-panel {
+        padding: 13px;
+    }
+
+    .player-performance-card {
+        padding: 12px;
+    }
+
+    .player-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* Ensure the HTML hidden attribute overrides component display rules. */
+[hidden] {
+    display: none !important;
+}
+
+/* =========================================
+   PREMIUM MATCH HIGHLIGHTS TIMELINE
+========================================= */
+
+.highlights-list {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.innings-timeline {
+    animation: timelineFadeIn 0.5s ease both;
+}
+
+.innings-timeline-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--border);
+}
+
+.innings-timeline-heading h3 {
+    margin: 0;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    font-weight: 800;
+}
+
+.innings-timeline-heading span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.timeline-track {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    padding-left: 23px;
+}
+
+.timeline-track::before {
+    content: "";
+    position: absolute;
+    left: 9px;
+    top: 12px;
+    bottom: 15px;
+    width: 2px;
+    background: linear-gradient(
+        to bottom,
+        var(--primary),
+        var(--border),
+        transparent
+    );
+}
+
+.timeline-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 15px;
+    align-items: start;
+}
+
+.timeline-marker {
+    position: relative;
+    z-index: 1;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 900;
+    box-shadow: 0 0 0 4px var(--surface);
+}
+
+.timeline-card {
+    min-width: 0;
+    padding: 14px 18px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    border-radius: 12px;
+    background: var(--surface-light);
+    transition: transform 0.2s ease, border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.timeline-card:hover {
+    transform: translateX(4px);
+    border-color: var(--primary);
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.16);
+}
+
+.timeline-label {
+    display: inline-block;
+    margin-bottom: 8px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+
+.timeline-description {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.timeline-meta {
+    display: block;
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* Event-specific identities */
+
+.timeline-boundary .timeline-marker {
+    color: #36d399;
+    border-color: #36d399;
+}
+
+.timeline-boundary .timeline-card {
+    border-left-color: #36d399;
+}
+
+.timeline-boundary .timeline-label {
+    color: #36d399;
+}
+
+.timeline-wicket .timeline-marker {
+    color: #ff647c;
+    border-color: #ff647c;
+}
+
+.timeline-wicket .timeline-card {
+    border-left-color: #ff647c;
+}
+
+.timeline-wicket .timeline-label {
+    color: #ff647c;
+}
+
+.timeline-milestone .timeline-marker,
+.timeline-hat-trick .timeline-marker {
+    color: #c4a1ff;
+    border-color: #c4a1ff;
+}
+
+.timeline-milestone .timeline-card,
+.timeline-hat-trick .timeline-card {
+    border-left-color: #c4a1ff;
+}
+
+.timeline-milestone .timeline-label,
+.timeline-hat-trick .timeline-label {
+    color: #c4a1ff;
+}
+
+.timeline-maiden-over .timeline-marker {
+    color: #55d6d0;
+    border-color: #55d6d0;
+}
+
+.timeline-maiden-over .timeline-card {
+    border-left-color: #55d6d0;
+}
+
+.timeline-maiden-over .timeline-label {
+    color: #55d6d0;
+}
+
+.timeline-expensive-over .timeline-marker {
+    color: #ffad60;
+    border-color: #ffad60;
+}
+
+.timeline-expensive-over .timeline-card {
+    border-left-color: #ffad60;
+}
+
+.timeline-expensive-over .timeline-label {
+    color: #ffad60;
+}
+
+.timeline-partnership .timeline-marker {
+    color: #70aaff;
+    border-color: #70aaff;
+}
+
+.timeline-partnership .timeline-card {
+    border-left-color: #70aaff;
+}
+
+.timeline-partnership .timeline-label {
+    color: #70aaff;
+}
+
+/* Final match result */
+
+.match-result-banner {
+    position: relative;
+    overflow: hidden;
+    padding: 25px;
+    border: 1px solid rgba(54, 211, 153, 0.4);
+    border-radius: 15px;
+    background: linear-gradient(
+        135deg,
+        rgba(54, 211, 153, 0.13),
+        var(--surface-light)
+    );
+    animation: timelineFadeIn 0.6s ease both;
+}
+
+.match-result-banner::after {
+    content: "🏆";
+    position: absolute;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 48px;
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+.match-result-eyebrow {
+    color: #36d399;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.match-result-banner h3 {
+    margin: 9px 0;
+    font-size: 20px;
+}
+
+.match-result-banner p {
+    max-width: 85%;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    font-weight: 600;
+}
+
+.highlights-empty-state {
+    padding: 35px 20px;
+    text-align: center;
+    color: var(--muted);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+}
+
+@keyframes timelineFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(9px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 700px) {
+    .highlights-list {
+        gap: 24px;
+    }
+
+    .timeline-track {
+        padding-left: 18px;
+        gap: 13px;
+    }
+
+    .timeline-track::before {
+        left: 8px;
+    }
+
+    .timeline-item {
+        grid-template-columns: 18px minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .timeline-marker {
+        width: 18px;
+        height: 18px;
+        font-size: 9px;
+    }
+
+    .timeline-card {
+        padding: 14px;
+    }
+
+    .timeline-description {
+        font-size: 13px;
+    }
+
+    .match-result-banner {
+        padding: 20px;
+    }
+
+    .match-result-banner::after {
+        right: 12px;
+        font-size: 35px;
+    }
+}
+
+/* Highlight delivery position indicator */
+
+.timeline-delivery-position {
+    display: inline-block;
+    margin: 0 0 9px 0;
+    padding: 5px 9px;
+    border-radius: 5px;
+    background: rgba(100, 160, 255, 0.12);
+    border: 1px solid rgba(100, 160, 255, 0.25);
+    color: #80b5ff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}

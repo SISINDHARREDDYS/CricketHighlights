@@ -79,17 +79,26 @@
 
         <!-- PLAYER PERFORMANCE -->
 
-        <section class="panel">
+        <section class="panel" id="playerStatisticsSection">
 
             <div class="section-heading">
                 <div>
                     <p class="eyebrow">PLAYER PERFORMANCE</p>
-                    <h2>Player Statistics</h2>
-                    <p class="section-description">
-                        Search and compare player performances.
+                    <h2 id="playerStatsHeading">Player Statistics</h2>
+                    <p class="section-description" id="playerStatsDescription">
+                        Search and compare player performances across all available matches.
                     </p>
                 </div>
             </div>
+
+            <button
+                type="button"
+                id="viewAllPlayersButton"
+                class="reset-button view-all-button"
+                hidden
+            >
+                View All Players
+            </button>
 
             <!-- Player controls -->
 
@@ -180,9 +189,20 @@
                 Showing <strong id="playerResultsCount">0</strong> players
             </div>
 
-            <!-- Player statistics table -->
+            <!-- Match-specific team performance cards -->
 
-            <div class="table-wrapper">
+            <div
+                id="matchPlayerTeams"
+                class="match-player-teams"
+                hidden
+            ></div>
+
+            <!-- Overall player statistics table -->
+
+            <div
+                class="table-wrapper"
+                id="overallPlayersTableWrapper"
+            >
 
                 <table>
 
@@ -215,12 +235,12 @@
 
         <!-- MATCH HIGHLIGHTS -->
 
-        <section class="panel">
+        <section class="panel" id="matchHighlightsSection">
 
             <div class="section-heading">
                 <div>
                     <p class="eyebrow">KEY MOMENTS</p>
-                    <h2>Match Highlights</h2>
+                    <h2 id="highlightsHeading">Match Highlights</h2>
                 </div>
             </div>
 
